@@ -1,0 +1,1 @@
+var e=class{constructor(e){matchMedia(`(pointer: fine)`).matches&&addEventListener(`pointermove`,t=>{e.cam.pointer(t.clientX/innerWidth*2-1,t.clientY/innerHeight*2-1),e.invalidate()},{passive:!0})}};export{e as InteractionController};

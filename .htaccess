@@ -1,0 +1,30 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType model/gltf-binary .glb
+AddType image/avif .avif
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Alte Adressen der bisherigen Website
+RewriteRule ^projektes/(gewerbebau|wohnquartier|mehrfamilienhaus)/?$ /projekte/?typ=$1 [L,R=301]
+RewriteRule ^year_category/([0-9]{4})/?$ /projekte/?jahr=$1 [L,R=301]
+RewriteRule ^projects/?$ /projekte/ [L,R=301]
+RewriteRule ^(hello-world|sample-page)/?$ / [L,R=301]
+RewriteRule ^aktuell(/.*)?$ / [L,R=301]
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml model/gltf-binary application/octet-stream
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+<FilesMatch "\.(woff2|avif|webp|glb|bin)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
